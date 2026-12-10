@@ -63,4 +63,4 @@ Organisation en couches de `catalog-service` : `config`, `controller`, `dto`, `e
 
 ## Auteur
 
-**Aya SABRI** ([@SabriAyae](https://github.com/SabriAyae))
+**Aya SABRI** ([@SabriAya](https://github.com/SabriAya))
