@@ -1,4 +1,4 @@
-package ma.gesdelivery.product.entity;
+package ma.gasdelivery.product.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
