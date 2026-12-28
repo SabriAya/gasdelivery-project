@@ -9,6 +9,8 @@ import ma.gasdelivery.product.exception.ResourceNotFoundException;
 import ma.gasdelivery.product.mapper.ProductMapper;
 import ma.gasdelivery.product.repository.CategoryRepository;
 import ma.gasdelivery.product.repository.ProductRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,16 +31,14 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public List<ProductResponse> findAll() {
-        return productRepository.findAll().stream()
-                .map(productMapper::toDTO)
-                .toList();
+    public Page<ProductResponse> findAll(Pageable pageable) {
+        Page<Product> products = productRepository.findAll(pageable);
+        return products.map(productMapper::toDTO);
     }
 
     @Transactional(readOnly = true)
     public List<ProductResponse> search(String keyword) {
-        return productRepository
-                .findByNameContainingIgnoreCaseOrCategoryNameContainingIgnoreCase(keyword, keyword)
+        return productRepository.searchByKeyword(keyword)
                 .stream()
                 .map(productMapper::toDTO)
                 .toList();
