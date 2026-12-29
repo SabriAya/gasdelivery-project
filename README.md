@@ -89,13 +89,21 @@ Si Maven ne trouve pas le parent localement, exécutez d'abord ```bash mvn insta
 ## Feuille de route
 
 ☑ catalog-service : CRUD et recherche
+
 ☑ Validation des données et gestion globale des erreurs (ProblemDetail)
+
 ☑ Documentation Swagger / OpenAPI
+
 ☑ Pagination et tri (Pageable sur GET /api/products)
+
 ☑ customer-service (entité, endpoints, CustomerNotFoundException, DatabaseInitializer)
+
 □ API Gateway (Spring Cloud Gateway)
+
 □ Service Discovery (Eureka)
+
 □ Communication inter-services (OpenFeign)
+
 □ Config centralisée (Spring Cloud Config)
 
 ## Auteur
